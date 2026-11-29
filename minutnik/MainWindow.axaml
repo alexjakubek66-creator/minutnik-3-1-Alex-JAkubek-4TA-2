@@ -3,13 +3,13 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="420"
-        Width="520" Height="420"
+        Width="520" Height="560"
         CanResize="false"
         WindowStartupLocation="CenterScreen"
         x:Class="minutnik.MainWindow"
         Title="Minutnik">
 
-    <Grid RowDefinitions="Auto, Auto, *, Auto" Margin="24">
+    <Grid RowDefinitions="Auto, Auto, *, Auto, Auto" Margin="24">
         <!-- Title and Status Header -->
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" Spacing="6" Margin="0,0,0,16">
             <TextBlock Text="Minutnik"
@@ -140,6 +140,10 @@
                     HorizontalContentAlignment="Center"
                     VerticalContentAlignment="Center"
                     Click="ResetButton_Click" />
-        </StackPanel>
+             </StackPanel>
+
+        <ListBox Grid.Row="4" Name="HistoryList"
+                 Height="110" Margin="0,10,0,0" />
+
     </Grid>
 </Window>
