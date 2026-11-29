@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
@@ -15,6 +16,7 @@ public partial class MainWindow : Window
     private int _completedCycles = 0;
     private bool _isRunning = false;
     private bool _isWorking = true;
+    private readonly List<string> _history = new();
 
     public MainWindow()
     {
@@ -49,6 +51,8 @@ public partial class MainWindow : Window
         {
             // Break finished -> completed cycle increments and switch to work
             _completedCycles++;
+            _history.Add($"{DateTime.Now:HH:mm} — cykl {_completedCycles}");
+HistoryList.ItemsSource = _history.ToArray();
             SwitchToWork();
         }
     }
